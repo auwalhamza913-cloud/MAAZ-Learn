@@ -1,0 +1,3791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MAAZ Learn — Launching Soon</title>
+
+  <meta
+    name="description"
+    content="MAAZ Learn is building a smarter way to learn, connect and grow for students, tutors, mentors and universities."
+  >
+
+  <meta name="theme-color" content="#0B1F3A">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    /* =====================================================
+       MAAZ LEARN — DESIGN SYSTEM
+    ===================================================== */
+
+    :root {
+      --navy: #0B1F3A;
+      --navy-2: #132A4D;
+
+      --blue: #1557A6;
+      --blue-light: #EAF2FC;
+
+      --gold: #F4A62A;
+      --gold-light: #FFF4DE;
+
+      --orange: #E85D2A;
+      --orange-light: #FFF0EA;
+
+      --white: #FFFFFF;
+      --bg: #F7F9FC;
+
+      --ink: #111827;
+      --muted: #64748B;
+      --muted-light: #94A3B8;
+
+      --line: #E4E9F1;
+
+      --success: #1E6B2E;
+      --success-bg: #EDF7EE;
+
+      --danger: #C73D3D;
+
+      --max-width: 1240px;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-pill: 999px;
+
+      --shadow-sm:
+        0 1px 2px rgba(11, 31, 58, 0.05);
+
+      --shadow-md:
+        0 10px 30px rgba(11, 31, 58, 0.08),
+        0 2px 6px rgba(11, 31, 58, 0.04);
+
+      --shadow-lg:
+        0 24px 60px rgba(11, 31, 58, 0.14),
+        0 6px 18px rgba(11, 31, 58, 0.06);
+
+      --ease:
+        cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    /* =====================================================
+       RESET
+    ===================================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+
+      background: var(--bg);
+      color: var(--ink);
+
+      font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      -webkit-font-smoothing: antialiased;
+
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+
+    /* =====================================================
+       TYPOGRAPHY
+    ===================================================== */
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+
+      font-family:
+        "Fraunces",
+        Georgia,
+        serif;
+
+      color: var(--navy);
+
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .eyebrow {
+      display: inline-block;
+
+      font-family: "Space Grotesk", monospace;
+
+      font-size: 12px;
+      font-weight: 700;
+
+      letter-spacing: 0.14em;
+
+      text-transform: uppercase;
+
+      color: var(--blue);
+    }
+
+
+    /* =====================================================
+       ACCESSIBILITY
+    ===================================================== */
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+
+    /* =====================================================
+       LAYOUT
+    ===================================================== */
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-width);
+
+      margin: 0 auto;
+
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .wrap {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 112px 0;
+      }
+    }
+
+    .section-head {
+      max-width: 650px;
+
+      margin:
+        0 auto 48px;
+
+      text-align: center;
+    }
+
+    .section-head h2 {
+      margin-top: 14px;
+
+      font-size:
+        clamp(1.9rem, 4vw, 2.7rem);
+
+      line-height: 1.12;
+    }
+
+    .section-head p {
+      margin-top: 16px;
+
+      color: var(--muted);
+
+      font-size: 1.02rem;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .site-header {
+      position: sticky;
+
+      top: 0;
+
+      z-index: 100;
+
+      background:
+        rgba(247, 249, 252, 0.86);
+
+      border-bottom:
+        1px solid rgba(228, 233, 241, 0.85);
+
+      backdrop-filter:
+        blur(14px)
+        saturate(140%);
+
+      -webkit-backdrop-filter:
+        blur(14px)
+        saturate(140%);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+
+      margin: 0 auto;
+
+      padding:
+        13px 24px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding:
+          15px 40px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand img {
+      width: auto;
+      height: 36px;
+    }
+
+    .header-cta {
+      min-height: 44px;
+
+      padding:
+        0 18px;
+
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border:
+        1.5px solid var(--navy);
+
+      border-radius:
+        var(--radius-pill);
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        sans-serif;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+    }
+
+    .header-cta:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .header-cta:active {
+      transform: scale(0.97);
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+      position: relative;
+
+      min-height: 800px;
+
+      padding:
+        76px 0 64px;
+
+      text-align: center;
+
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding:
+          100px 0 80px;
+      }
+    }
+
+    #constellation {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 620px;
+
+      pointer-events: none;
+
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .launch-badge {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      padding:
+        8px 16px;
+
+      background: var(--white);
+
+      border:
+        1px solid var(--line);
+
+      border-radius:
+        var(--radius-pill);
+
+      box-shadow:
+        var(--shadow-sm);
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        sans-serif;
+
+      font-size: 12px;
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+      animation:
+        fadeUp 0.8s var(--ease);
+    }
+
+    .launch-dot {
+      width: 8px;
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: var(--gold);
+
+      box-shadow:
+        0 0 0 5px
+        rgba(244, 166, 42, 0.15);
+
+      animation:
+        pulse 2.4s ease-in-out infinite;
+    }
+
+    .hero-logo {
+      width: min(250px, 65vw);
+
+      margin:
+        36px auto 0;
+
+      animation:
+        fadeIn 1s var(--ease) 0.1s both;
+    }
+
+    .hero h1 {
+      margin-top: 30px;
+
+      font-size:
+        clamp(2.35rem, 7vw, 5rem);
+
+      line-height: 1.02;
+
+      animation:
+        fadeUp 0.8s var(--ease) 0.15s both;
+    }
+
+    .gradient-text {
+      background:
+        linear-gradient(
+          100deg,
+          var(--blue),
+          var(--gold) 70%,
+          var(--orange)
+        );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 650px;
+
+      margin:
+        24px auto 0;
+
+      color: var(--muted);
+
+      font-size:
+        clamp(1rem, 2vw, 1.18rem);
+
+      animation:
+        fadeUp 0.8s var(--ease) 0.25s both;
+    }
+
+    .hero-description strong {
+      color: var(--navy);
+    }
+
+
+    /* =====================================================
+       COUNTDOWN
+    ===================================================== */
+
+    .countdown-intro {
+      margin-top: 48px;
+
+      color: var(--muted);
+
+      font-family:
+        "Fraunces",
+        serif;
+
+      font-style: italic;
+
+      font-size: 15px;
+    }
+
+    .countdown {
+      max-width: 680px;
+
+      margin:
+        18px auto 0;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .countdown {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+    }
+
+    .count-card {
+      padding:
+        22px 10px 18px;
+
+      background:
+        rgba(255, 255, 255, 0.95);
+
+      border:
+        1px solid var(--line);
+
+      border-radius:
+        var(--radius-md);
+
+      box-shadow:
+        var(--shadow-md);
+    }
+
+    .count-number {
+      display: block;
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size:
+        clamp(2rem, 5vw, 2.8rem);
+
+      font-weight: 700;
+
+      line-height: 1;
+
+      font-variant-numeric:
+        tabular-nums;
+    }
+
+    .count-label {
+      display: block;
+
+      margin-top: 8px;
+
+      color: var(--muted);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.14em;
+
+      text-transform: uppercase;
+    }
+
+
+    /* =====================================================
+       NOTIFY
+    ===================================================== */
+
+    .notify {
+      max-width: 600px;
+
+      margin:
+        48px auto 0;
+    }
+
+    .notify-card {
+      padding:
+        32px 24px;
+
+      background: var(--white);
+
+      border:
+        1px solid var(--line);
+
+      border-radius:
+        var(--radius-xl);
+
+      box-shadow:
+        var(--shadow-lg);
+    }
+
+    @media (min-width: 600px) {
+      .notify-card {
+        padding:
+          40px 44px;
+      }
+    }
+
+    .notify-card h2 {
+      margin-top: 10px;
+
+      font-size:
+        clamp(1.4rem, 3vw, 1.75rem);
+    }
+
+    .notify-form {
+      margin-top: 22px;
+
+      display: flex;
+
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .notify-form {
+        flex-direction: column;
+      }
+    }
+
+    .input-wrap {
+      flex: 1;
+
+      text-align: left;
+    }
+
+    .input-wrap label {
+      display: block;
+
+      margin-bottom: 6px;
+
+      color: var(--navy);
+
+      font-size: 12px;
+
+      font-weight: 700;
+    }
+
+    .input-wrap input {
+      width: 100%;
+
+      height: 50px;
+
+      padding:
+        0 15px;
+
+      background: var(--bg);
+
+      border:
+        1.5px solid var(--line);
+
+      border-radius:
+        var(--radius-sm);
+
+      outline: none;
+
+      color: var(--ink);
+
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--blue);
+
+      background: var(--white);
+    }
+
+    .input-wrap input[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .field-error {
+      display: block;
+
+      min-height: 18px;
+
+      margin-top: 4px;
+
+      color: var(--danger);
+
+      font-size: 12px;
+    }
+
+    .btn {
+      min-height: 50px;
+
+      padding:
+        0 25px;
+
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border: none;
+
+      border-radius:
+        var(--radius-pill);
+
+      font-size: 14px;
+
+      font-weight: 700;
+
+      transition:
+        transform 0.2s var(--ease),
+        box-shadow 0.2s var(--ease),
+        background 0.2s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+
+      color: var(--white);
+
+      box-shadow:
+        var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        var(--shadow-md);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+
+      cursor: not-allowed;
+
+      transform: none;
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      text-align: left;
+    }
+
+    .notify-success {
+      display: none;
+
+      align-items: center;
+
+      gap: 9px;
+
+      margin-top: 16px;
+
+      padding:
+        12px 15px;
+
+      background:
+        var(--success-bg);
+
+      border-radius:
+        var(--radius-sm);
+
+      color:
+        var(--success);
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      text-align: left;
+    }
+
+    .notify-success.show {
+      display: flex;
+    }
+
+
+    /* =====================================================
+       FEATURES
+    ===================================================== */
+
+    .feature-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr;
+
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .feature-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .feature-grid {
+        grid-template-columns:
+          repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      padding:
+        28px 23px;
+
+      background: var(--white);
+
+      border:
+        1px solid var(--line);
+
+      border-radius:
+        var(--radius-lg);
+
+      box-shadow:
+        var(--shadow-sm);
+
+      transition:
+        transform 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+    }
+
+    .feature-card:hover {
+      transform:
+        translateY(-5px);
+
+      box-shadow:
+        var(--shadow-lg);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 18px;
+
+      border-radius: 15px;
+
+      background:
+        var(--blue-light);
+
+      font-size: 22px;
+    }
+
+    .feature-card:nth-child(2)
+    .feature-icon {
+      background: var(--gold-light);
+    }
+
+    .feature-card:nth-child(3)
+    .feature-icon {
+      background: var(--orange-light);
+    }
+
+    .feature-card:nth-child(4)
+    .feature-icon {
+      background: rgba(11, 31, 58, 0.07);
+    }
+
+    .feature-card h3 {
+      font-family: "Inter", sans-serif;
+
+      font-size: 1.05rem;
+
+      font-weight: 750;
+    }
+
+    .feature-card p {
+      margin-top: 10px;
+
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+
+    /* =====================================================
+       PLATFORM PREVIEW
+    ===================================================== */
+
+    .preview {
+      position: relative;
+
+      overflow: hidden;
+
+      padding:
+        52px 24px;
+
+      background: var(--navy);
+
+      border-radius:
+        var(--radius-xl);
+
+      color: var(--white);
+    }
+
+    @media (min-width: 768px) {
+      .preview {
+        padding:
+          68px 56px;
+      }
+    }
+
+    .preview::after {
+      content: "";
+
+      position: absolute;
+
+      width: 350px;
+      height: 350px;
+
+      right: -160px;
+      bottom: -180px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(244, 166, 42, 0.18),
+          transparent 70%
+        );
+    }
+
+    .preview .section-head {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .preview .eyebrow {
+      color: var(--gold);
+    }
+
+    .preview h2 {
+      color: var(--white);
+    }
+
+    .preview .section-head p {
+      color:
+        rgba(255,255,255,0.68);
+    }
+
+    .mock-grid {
+      position: relative;
+
+      z-index: 2;
+
+      display: grid;
+
+      grid-template-columns:
+        1fr;
+
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .mock-grid {
+        grid-template-columns:
+          1.25fr 1fr;
+      }
+    }
+
+    .mock-frame {
+      padding: 14px;
+
+      background:
+        rgba(255,255,255,0.055);
+
+      border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+      border-radius:
+        var(--radius-md);
+    }
+
+    .mock-bar-top {
+      display: flex;
+
+      gap: 6px;
+
+      margin-bottom: 12px;
+    }
+
+    .mock-bar-top span {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.25);
+    }
+
+    .mock-inner {
+      padding: 18px;
+
+      background:
+        rgba(255,255,255,0.97);
+
+      border-radius:
+        11px;
+
+      color: var(--ink);
+    }
+
+    .mock-label {
+      display: block;
+
+      margin-bottom: 10px;
+
+      color: var(--blue);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+    }
+
+    .mock-stat {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: baseline;
+    }
+
+    .mock-stat strong {
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 1.7rem;
+    }
+
+    .mock-stat span {
+      color: var(--muted);
+
+      font-size: 11px;
+    }
+
+    .progress {
+      height: 6px;
+
+      margin-top: 7px;
+
+      overflow: hidden;
+
+      background: var(--line);
+
+      border-radius: 10px;
+    }
+
+    .progress span {
+      display: block;
+
+      width: 68%;
+
+      height: 100%;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--blue),
+          var(--gold)
+        );
+
+      border-radius: inherit;
+    }
+
+    .mock-row {
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding:
+        10px 0;
+
+      border-bottom:
+        1px solid var(--line);
+    }
+
+    .mock-row:last-child {
+      border-bottom: none;
+    }
+
+    .avatar {
+      width: 29px;
+      height: 29px;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--blue),
+          var(--gold)
+        );
+    }
+
+    .skeleton {
+      height: 8px;
+
+      flex: 1;
+
+      border-radius: 5px;
+
+      background: var(--line);
+    }
+
+    .skeleton.short {
+      max-width: 60%;
+    }
+
+
+    /* =====================================================
+       COMING SOON
+    ===================================================== */
+
+    .coming-section {
+      background:
+        radial-gradient(
+          circle at 10% 20%,
+          rgba(21,87,166,0.055),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          rgba(244,166,42,0.06),
+          transparent 28%
+        );
+    }
+
+    .coming-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr;
+
+      gap: 18px;
+    }
+
+    @media (min-width: 620px) {
+      .coming-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1050px) {
+      .coming-grid {
+        grid-template-columns:
+          repeat(4, 1fr);
+      }
+    }
+
+    .coming-card {
+      position: relative;
+
+      min-height: 250px;
+
+      overflow: hidden;
+
+      padding:
+        25px 22px 28px;
+
+      background:
+        rgba(255,255,255,0.96);
+
+      border:
+        1px solid var(--line);
+
+      border-radius:
+        22px;
+
+      box-shadow:
+        var(--shadow-sm);
+
+      transition:
+        transform 0.3s var(--ease),
+        box-shadow 0.3s var(--ease),
+        border-color 0.3s var(--ease);
+    }
+
+    .coming-card:hover {
+      transform:
+        translateY(-6px);
+
+      border-color:
+        rgba(21,87,166,0.18);
+
+      box-shadow:
+        var(--shadow-lg);
+    }
+
+    .coming-top {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      margin-bottom: 24px;
+    }
+
+    .coming-icon {
+      width: 52px;
+      height: 52px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 15px;
+
+      font-size: 22px;
+
+      border:
+        1px solid
+        rgba(11,31,58,0.05);
+    }
+
+    .icon-blue {
+      background: var(--blue-light);
+    }
+
+    .icon-gold {
+      background: var(--gold-light);
+    }
+
+    .icon-orange {
+      background: var(--orange-light);
+    }
+
+    .icon-navy {
+      background:
+        rgba(11,31,58,0.07);
+    }
+
+    .coming-badge {
+      padding:
+        6px 10px;
+
+      border-radius:
+        var(--radius-pill);
+
+      background:
+        rgba(11,31,58,0.055);
+
+      color: var(--muted);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.07em;
+
+      text-transform: uppercase;
+
+      white-space: nowrap;
+    }
+
+    .coming-card h3 {
+      font-family:
+        "Inter",
+        sans-serif;
+
+      font-size: 1.05rem;
+
+      font-weight: 750;
+    }
+
+    .coming-card p {
+      margin-top: 11px;
+
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+
+    /* AI CARD */
+
+    .ai-card {
+      border-color:
+        rgba(21,87,166,0.2);
+
+      background:
+        linear-gradient(
+          145deg,
+          #ffffff,
+          #f7f9fc
+        );
+    }
+
+    .ai-card::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 3px;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--blue),
+          var(--gold),
+          var(--orange)
+        );
+    }
+
+    .ai-card::after {
+      content: "";
+
+      position: absolute;
+
+      width: 180px;
+      height: 180px;
+
+      right: -90px;
+      bottom: -90px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(21,87,166,0.12),
+          transparent 70%
+        );
+
+      pointer-events: none;
+    }
+
+    .ai-icon {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(21,87,166,0.12),
+          rgba(244,166,42,0.15)
+        );
+    }
+
+    .ai-badge {
+      color: var(--blue);
+
+      background:
+        rgba(21,87,166,0.08);
+    }
+
+    .ai-dots {
+      display: flex;
+
+      gap: 5px;
+
+      margin-top: 20px;
+    }
+
+    .ai-dots span {
+      width: 5px;
+      height: 5px;
+
+      border-radius: 50%;
+
+      background: var(--blue);
+
+      opacity: 0.4;
+    }
+
+    .ai-dots span:nth-child(2) {
+      background: var(--gold);
+
+      opacity: 0.7;
+    }
+
+    .ai-dots span:nth-child(3) {
+      background: var(--orange);
+
+      opacity: 0.5;
+    }
+
+
+    /* =====================================================
+       ROADMAP
+    ===================================================== */
+
+    .roadmap {
+      display: grid;
+
+      grid-template-columns:
+        1fr;
+
+      gap: 0;
+    }
+
+    @media (min-width: 900px) {
+      .roadmap {
+        grid-template-columns:
+          repeat(5, 1fr);
+      }
+    }
+
+    .stage {
+      position: relative;
+
+      padding:
+        0 0 32px 42px;
+    }
+
+    @media (min-width: 900px) {
+      .stage {
+        padding:
+          42px 18px 0 0;
+      }
+    }
+
+    .stage-number {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 28px;
+      height: 28px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--line);
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      z-index: 2;
+    }
+
+    @media (min-width: 900px) {
+      .stage-number {
+        top: 0;
+      }
+    }
+
+    .stage-line {
+      position: absolute;
+
+      top: 28px;
+      left: 13px;
+
+      width: 2px;
+
+      height: calc(100% - 28px);
+
+      background: var(--line);
+    }
+
+    @media (min-width: 900px) {
+      .stage-line {
+        top: 13px;
+        left: 28px;
+
+        width: calc(100% - 28px);
+        height: 2px;
+      }
+    }
+
+    .stage:last-child .stage-line {
+      display: none;
+    }
+
+    .stage.done .stage-number {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .stage.active .stage-number {
+      background: var(--gold);
+
+      color: var(--navy);
+
+      box-shadow:
+        0 0 0 6px
+        rgba(244,166,42,0.18);
+    }
+
+    .stage h3 {
+      font-family:
+        "Inter",
+        sans-serif;
+
+      font-size: 1rem;
+
+      font-weight: 750;
+    }
+
+    .stage p {
+      margin-top: 7px;
+
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .stage-tag {
+      display: inline-block;
+
+      margin-top: 10px;
+
+      padding:
+        5px 10px;
+
+      border-radius:
+        var(--radius-pill);
+
+      background:
+        rgba(244,166,42,0.18);
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.06em;
+
+      text-transform: uppercase;
+    }
+
+
+    /* =====================================================
+       VISION
+    ===================================================== */
+
+    .vision {
+      position: relative;
+
+      overflow: hidden;
+
+      padding:
+        90px 0;
+
+      background: var(--navy);
+
+      text-align: center;
+    }
+
+    .vision::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at 15% 30%,
+          rgba(21,87,166,0.35),
+          transparent 38%
+        ),
+        radial-gradient(
+          circle at 85% 70%,
+          rgba(244,166,42,0.18),
+          transparent 40%
+        );
+    }
+
+    .vision-inner {
+      position: relative;
+
+      z-index: 2;
+
+      max-width: 700px;
+
+      margin: 0 auto;
+    }
+
+    .vision .eyebrow {
+      color: var(--gold);
+    }
+
+    .vision h2 {
+      margin-top: 12px;
+
+      color: var(--white);
+
+      font-size:
+        clamp(2rem, 4vw, 2.8rem);
+    }
+
+    .vision p {
+      margin-top: 18px;
+
+      color:
+        rgba(255,255,255,0.72);
+
+      font-size: 1.05rem;
+    }
+
+
+    /* =====================================================
+       SOCIAL
+    ===================================================== */
+
+    .social-row {
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 13px;
+    }
+
+    .social-link {
+      width: 46px;
+      height: 46px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      background: var(--white);
+
+      border:
+        1.5px solid var(--line);
+
+      border-radius: 50%;
+
+      color: var(--navy);
+
+      font-family:
+        "Space Grotesk",
+        sans-serif;
+
+      font-weight: 700;
+
+      transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease),
+        border-color 0.2s var(--ease);
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+
+      border-color: var(--blue);
+
+      color: var(--white);
+
+      transform:
+        translateY(-3px);
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .footer {
+      padding:
+        50px 0 28px;
+
+      border-top:
+        1px solid var(--line);
+    }
+
+    .footer-top {
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      text-align: center;
+
+      gap: 16px;
+    }
+
+    .footer-logo {
+      height: 32px;
+      width: auto;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+
+      font-family:
+        "Fraunces",
+        serif;
+
+      font-style: italic;
+
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      gap: 18px;
+
+      margin-top: 4px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: var(--navy);
+
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+
+      padding-top: 23px;
+
+      border-top:
+        1px solid var(--line);
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      text-align: center;
+    }
+
+
+    /* =====================================================
+       ANIMATIONS
+    ===================================================== */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+
+        transform:
+          translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+
+        transform:
+          translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.45;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+
+      transform:
+        translateY(25px);
+
+      transition:
+        opacity 0.75s var(--ease),
+        transform 0.75s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+
+      transform:
+        translateY(0);
+    }
+
+
+    /* =====================================================
+       REDUCED MOTION
+    ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+
+        transform: none;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ===================================================== -->
+
+  <header class="site-header">
+
+    <div class="header-inner">
+
+      <a
+        class="brand"
+        href="#top"
+        aria-label="MAAZ Learn home"
+      >
+        <img
+          src="maaz-logo-mark.png"
+          alt="MAAZ Learn"
+        >
+      </a>
+
+      <a
+        class="header-cta"
+        href="#notify"
+      >
+        Notify Me
+      </a>
+
+    </div>
+
+  </header>
+
+
+
+  <main id="top">
+
+
+    <!-- ===================================================
+         HERO
+    =================================================== -->
+
+    <section class="hero">
+
+      <canvas
+        id="constellation"
+        aria-hidden="true"
+      ></canvas>
+
+
+      <div class="wrap hero-content">
+
+
+        <div class="launch-badge">
+
+          <span
+            class="launch-dot"
+            aria-hidden="true"
+          ></span>
+
+          Launching Soon
+
+        </div>
+
+
+        <img
+          class="hero-logo"
+          src="maaz-logo-full.png"
+          alt="MAAZ Learn — Learn. Connect. Grow."
+        >
+
+
+        <h1>
+
+          <span class="gradient-text">
+            MAAZ Learn
+          </span>
+
+          <br>
+
+          is launching soon
+
+        </h1>
+
+
+        <p class="hero-description">
+
+          Your smarter way to learn, connect, and grow.
+
+          We're building a better learning experience for
+
+          <strong>
+            students, tutors, mentors and universities.
+          </strong>
+
+        </p>
+
+
+        <p class="countdown-intro">
+
+          Get ready. Something exciting is coming.
+
+        </p>
+
+
+        <!-- COUNTDOWN -->
+
+        <div
+          class="countdown"
+          id="countdown"
+          aria-label="Time remaining until launch"
+        >
+
+          <div class="count-card">
+
+            <span
+              class="count-number"
+              id="days"
+            >
+              120
+            </span>
+
+            <span class="count-label">
+              Days
+            </span>
+
+          </div>
+
+
+          <div class="count-card">
+
+            <span
+              class="count-number"
+              id="hours"
+            >
+              14
+            </span>
+
+            <span class="count-label">
+              Hours
+            </span>
+
+          </div>
+
+
+          <div class="count-card">
+
+            <span
+              class="count-number"
+              id="minutes"
+            >
+              32
+            </span>
+
+            <span class="count-label">
+              Minutes
+            </span>
+
+          </div>
+
+
+          <div class="count-card">
+
+            <span
+              class="count-number"
+              id="seconds"
+            >
+              08
+            </span>
+
+            <span class="count-label">
+              Seconds
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- NOTIFY -->
+
+        <div
+          class="notify"
+          id="notify"
+        >
+
+          <div class="notify-card">
+
+            <span class="eyebrow">
+              Stay in the loop
+            </span>
+
+            <h2>
+              Be the first to know when we go live.
+            </h2>
+
+
+            <form
+              class="notify-form"
+              id="notify-form"
+              novalidate
+            >
+
+              <div class="input-wrap">
+
+                <label for="email">
+                  Email address
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  aria-describedby="email-error"
+                >
+
+                <span
+                  class="field-error"
+                  id="email-error"
+                  role="alert"
+                ></span>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="notify-button"
+              >
+                Notify Me
+              </button>
+
+            </form>
+
+
+            <p class="privacy-note">
+              We'll only use your email for MAAZ Learn launch updates.
+            </p>
+
+
+            <div
+              class="notify-success"
+              id="notify-success"
+              role="status"
+            >
+
+              ✓
+
+              <span>
+                You're on the list — we'll email you at launch.
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         WHAT IS MAAZ LEARN
+    =================================================== -->
+
+    <section class="section">
+
+      <div class="wrap">
+
+
+        <div class="section-head reveal">
+
+          <span class="eyebrow">
+            What is MAAZ Learn
+          </span>
+
+          <h2>
+            Learning. Connection. Opportunity.
+          </h2>
+
+          <p>
+            MAAZ Learn brings students, tutors, mentors and
+            universities together in one modern learning ecosystem.
+          </p>
+
+        </div>
+
+
+        <div class="feature-grid reveal">
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              🎓
+            </div>
+
+            <h3>
+              Students
+            </h3>
+
+            <p>
+              Access learning resources, connect with academic
+              communities and grow your knowledge.
+            </p>
+
+          </article>
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              📚
+            </div>
+
+            <h3>
+              Tutors
+            </h3>
+
+            <p>
+              Share knowledge, create learning resources and
+              support students.
+            </p>
+
+          </article>
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              🧭
+            </div>
+
+            <h3>
+              Mentors
+            </h3>
+
+            <p>
+              Guide students and help them make better academic
+              and career decisions.
+            </p>
+
+          </article>
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              🏛️
+            </div>
+
+            <h3>
+              Universities
+            </h3>
+
+            <p>
+              Connect your institution with students and build
+              a stronger digital academic community.
+            </p>
+
+          </article>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         PLATFORM PREVIEW
+    =================================================== -->
+
+    <section class="section">
+
+      <div class="wrap">
+
+        <div class="preview reveal">
+
+
+          <div class="section-head">
+
+            <span class="eyebrow">
+              Platform Preview
+            </span>
+
+            <h2>
+              Built for the future of learning.
+            </h2>
+
+            <p>
+              A first look at how students, mentors and
+              universities will move through MAAZ Learn.
+            </p>
+
+          </div>
+
+
+          <div class="mock-grid">
+
+
+            <!-- Student -->
+
+            <div class="mock-frame">
+
+              <div class="mock-bar-top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="mock-inner">
+
+                <span class="mock-label">
+                  Student Dashboard
+                </span>
+
+                <div class="mock-stat">
+
+                  <strong>
+                    68%
+                  </strong>
+
+                  <span>
+                    Course progress
+                  </span>
+
+                </div>
+
+                <div class="progress">
+                  <span></span>
+                </div>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton"></div>
+
+                </div>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton short"></div>
+
+                </div>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton"></div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Mentor -->
+
+            <div class="mock-frame">
+
+              <div class="mock-bar-top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="mock-inner">
+
+                <span class="mock-label">
+                  Mentor Session
+                </span>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton"></div>
+
+                </div>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton short"></div>
+
+                </div>
+
+                <div class="mock-stat">
+
+                  <strong>
+                    3
+                  </strong>
+
+                  <span>
+                    Upcoming sessions
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- University -->
+
+            <div class="mock-frame">
+
+              <div class="mock-bar-top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="mock-inner">
+
+                <span class="mock-label">
+                  University Hub
+                </span>
+
+                <div class="mock-row">
+                  <div class="skeleton short"></div>
+                </div>
+
+                <div class="mock-row">
+                  <div class="skeleton"></div>
+                </div>
+
+                <div class="mock-row">
+                  <div class="skeleton short"></div>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Library -->
+
+            <div class="mock-frame">
+
+              <div class="mock-bar-top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="mock-inner">
+
+                <span class="mock-label">
+                  Learning Resources
+                </span>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton"></div>
+
+                </div>
+
+                <div class="mock-row">
+
+                  <div class="avatar"></div>
+
+                  <div class="skeleton"></div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         COMING SOON
+    =================================================== -->
+
+    <section
+      class="section coming-section"
+      id="features"
+    >
+
+      <div class="wrap">
+
+
+        <div class="section-head reveal">
+
+          <span class="eyebrow">
+            Coming to MAAZ Learn
+          </span>
+
+          <h2>
+            What we're building next.
+          </h2>
+
+          <p>
+            None of this is live yet — it's the roadmap we're
+            building toward after launch.
+          </p>
+
+        </div>
+
+
+        <div class="coming-grid reveal">
+
+
+          <!-- 1 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-blue">
+                📖
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              Digital Library
+            </h3>
+
+            <p>
+              A searchable collection of academic resources,
+              books and study materials.
+            </p>
+
+          </article>
+
+
+          <!-- 2 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-gold">
+                🎥
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              Courses
+            </h3>
+
+            <p>
+              Structured courses led by tutors, from
+              foundational topics to advanced skills.
+            </p>
+
+          </article>
+
+
+          <!-- 3 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-orange">
+                🧭
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              Mentorship
+            </h3>
+
+            <p>
+              Guided mentorship matching students with
+              mentors in their field of interest.
+            </p>
+
+          </article>
+
+
+          <!-- 4 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-navy">
+                💡
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              Knowledge Sessions
+            </h3>
+
+            <p>
+              Live talks, seminars and Q&A sessions hosted
+              by educators and professionals.
+            </p>
+
+          </article>
+
+
+          <!-- 5 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-blue">
+                🏛️
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              University Hub
+            </h3>
+
+            <p>
+              A dedicated space for university updates,
+              resources and official announcements.
+            </p>
+
+          </article>
+
+
+          <!-- 6 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-gold">
+                💼
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              Career Opportunities
+            </h3>
+
+            <p>
+              Internships, scholarships and early-career
+              opportunities relevant to students.
+            </p>
+
+          </article>
+
+
+          <!-- 7 AI -->
+
+          <article class="coming-card ai-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon ai-icon">
+                🤖
+              </div>
+
+              <span class="coming-badge ai-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              AI Learning
+            </h3>
+
+            <p>
+              AI-assisted study support to help learners
+              understand material at their own pace.
+            </p>
+
+            <div class="ai-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </article>
+
+
+          <!-- 8 -->
+
+          <article class="coming-card">
+
+            <div class="coming-top">
+
+              <div class="coming-icon icon-navy">
+                🖥️
+              </div>
+
+              <span class="coming-badge">
+                Coming Soon
+              </span>
+
+            </div>
+
+            <h3>
+              University LMS
+            </h3>
+
+            <p>
+              Digital infrastructure universities can use
+              to manage courses and engagement.
+            </p>
+
+          </article>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         ROADMAP
+    =================================================== -->
+
+    <section class="section">
+
+      <div class="wrap">
+
+
+        <div class="section-head reveal">
+
+          <span class="eyebrow">
+            MAAZ Learn Development Journey
+          </span>
+
+          <h2>
+            Our launch roadmap.
+          </h2>
+
+          <p>
+            We're taking the time to build, test and improve
+            before opening MAAZ Learn to everyone.
+          </p>
+
+        </div>
+
+
+        <div class="roadmap reveal">
+
+
+          <div class="stage done">
+
+            <div class="stage-number">
+              01
+            </div>
+
+            <div class="stage-line"></div>
+
+            <h3>
+              Foundation
+            </h3>
+
+            <p>
+              Core platform architecture, security and
+              design system.
+            </p>
+
+          </div>
+
+
+          <div class="stage done">
+
+            <div class="stage-number">
+              02
+            </div>
+
+            <div class="stage-line"></div>
+
+            <h3>
+              Beta Testing
+            </h3>
+
+            <p>
+              Early testing with a small group of users
+              and partners.
+            </p>
+
+          </div>
+
+
+          <div class="stage active">
+
+            <div class="stage-number">
+              03
+            </div>
+
+            <div class="stage-line"></div>
+
+            <h3>
+              Community Testing
+            </h3>
+
+            <p>
+              Testing the experience with students,
+              tutors and mentors.
+            </p>
+
+            <span class="stage-tag">
+              Preparing for launch
+            </span>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-number">
+              04
+            </div>
+
+            <div class="stage-line"></div>
+
+            <h3>
+              Public Launch
+            </h3>
+
+            <p>
+              MAAZ Learn opens to students, educators
+              and universities.
+            </p>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-number">
+              05
+            </div>
+
+            <div class="stage-line"></div>
+
+            <h3>
+              Continuous Growth
+            </h3>
+
+            <p>
+              New features, partners and academic
+              communities.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         VISION
+    =================================================== -->
+
+    <section class="vision">
+
+      <div class="wrap vision-inner reveal">
+
+        <span class="eyebrow">
+          Our Vision
+        </span>
+
+        <h2>
+          Built to make learning better.
+        </h2>
+
+        <p>
+          MAAZ Learn is designed to make quality learning
+          resources, mentorship, academic communities and
+          university engagement more accessible.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ===================================================
+         SOCIAL
+    =================================================== -->
+
+    <section class="section">
+
+      <div class="wrap">
+
+        <div
+          class="section-head reveal"
+          style="margin-bottom:28px;"
+        >
+
+          <span class="eyebrow">
+            Follow Along
+          </span>
+
+          <h2
+            style="
+              font-size:1.5rem;
+            "
+          >
+            Stay connected before we launch.
+          </h2>
+
+        </div>
+
+
+        <div class="social-row reveal">
+
+          <a
+            class="social-link"
+            href="#"
+            aria-label="Instagram"
+          >
+            IG
+          </a>
+
+          <a
+            class="social-link"
+            href="https://www.facebook.com/share/1BxmZxuu8m/"
+            aria-label="Facebook"
+          >
+            f
+          </a>
+
+          <a
+            class="social-link"
+            href="https://whatsapp.com/channel/0029VbDXc9Q05MUWj0oa7G1D"
+            aria-label="X"
+          >
+            𝕏
+          </a>
+
+          <a
+            class="social-link"
+            href="https://whatsapp.com/channel/0029VbDXc9Q05MUWj0oa7G1D"
+            aria-label="LinkedIn"
+          >
+            in
+          </a>
+
+          <a
+            class="social-link"
+            href="https://whatsapp.com/channel/0029VbDXc9Q05MUWj0oa7G1D"
+            aria-label="WhatsApp"
+          >
+            WA
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+
+  <footer class="footer">
+
+    <div class="wrap">
+
+
+      <div class="footer-top">
+
+        <img
+          class="footer-logo"
+          src="maaz-logo-mark.png"
+          alt="MAAZ Learn"
+        >
+
+        <p class="footer-tagline">
+          Learning. Connecting. Growing.
+        </p>
+
+
+        <nav
+          class="footer-links"
+          aria-label="Footer navigation"
+        >
+
+          <a href="#top">
+            Home
+          </a>
+
+          <a href="#features">
+            Features
+          </a>
+
+          <a href="#notify">
+            Contact
+          </a>
+
+          <a href="#">
+            Privacy Policy
+          </a>
+
+          <a href="#">
+            Terms of Service
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        © 2026 MAAZ Learn.
+        All rights reserved.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+  <script>
+
+
+    /* =====================================================
+       COUNTDOWN
+    ===================================================== */
+
+    (() => {
+
+      /*
+        Initial launch duration:
+        120 Days
+        14 Hours
+        32 Minutes
+        08 Seconds
+
+        The timer starts from the moment the page is loaded.
+
+        Later, replace this with a fixed launch date if needed.
+      */
+
+      const launchDuration =
+        (
+          120 * 24 * 60 * 60 * 1000
+        ) +
+        (
+          14 * 60 * 60 * 1000
+        ) +
+        (
+          32 * 60 * 1000
+        ) +
+        (
+          8 * 1000
+        );
+
+
+      const launchTime =
+        Date.now() + launchDuration;
+
+
+      const days =
+        document.getElementById("days");
+
+      const hours =
+        document.getElementById("hours");
+
+      const minutes =
+        document.getElementById("minutes");
+
+      const seconds =
+        document.getElementById("seconds");
+
+
+      function pad(number) {
+
+        return String(number)
+          .padStart(2, "0");
+
+      }
+
+
+      function updateCountdown() {
+
+        const remaining =
+          Math.max(
+            0,
+            launchTime - Date.now()
+          );
+
+
+        const totalSeconds =
+          Math.floor(
+            remaining / 1000
+          );
+
+
+        const d =
+          Math.floor(
+            totalSeconds / 86400
+          );
+
+
+        const h =
+          Math.floor(
+            (totalSeconds % 86400) / 3600
+          );
+
+
+        const m =
+          Math.floor(
+            (totalSeconds % 3600) / 60
+          );
+
+
+        const s =
+          totalSeconds % 60;
+
+
+        days.textContent = d;
+
+        hours.textContent =
+          pad(h);
+
+        minutes.textContent =
+          pad(m);
+
+        seconds.textContent =
+          pad(s);
+
+
+        if (remaining <= 0) {
+
+          clearInterval(timer);
+
+        }
+
+      }
+
+
+      updateCountdown();
+
+
+      const timer =
+        setInterval(
+          updateCountdown,
+          1000
+        );
+
+    })();
+
+
+
+    /* =====================================================
+       NOTIFY FORM
+    ===================================================== */
+
+    (() => {
+
+      const form =
+        document.getElementById(
+          "notify-form"
+        );
+
+      const email =
+        document.getElementById(
+          "email"
+        );
+
+      const error =
+        document.getElementById(
+          "email-error"
+        );
+
+      const button =
+        document.getElementById(
+          "notify-button"
+        );
+
+      const success =
+        document.getElementById(
+          "notify-success"
+        );
+
+
+      function validEmail(value) {
+
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+          .test(value);
+
+      }
+
+
+      form.addEventListener(
+        "submit",
+        async (event) => {
+
+          event.preventDefault();
+
+
+          const value =
+            email.value.trim();
+
+
+          if (!validEmail(value)) {
+
+            email.setAttribute(
+              "aria-invalid",
+              "true"
+            );
+
+            error.textContent =
+              "Please enter a valid email address.";
+
+            email.focus();
+
+            return;
+
+          }
+
+
+          email.setAttribute(
+            "aria-invalid",
+            "false"
+          );
+
+          error.textContent = "";
+
+
+          button.disabled = true;
+
+          button.textContent =
+            "Submitting…";
+
+
+          /*
+            TEMPORARY FRONTEND SUCCESS
+
+            Later this can be connected to
+            Supabase.
+
+            Example:
+
+            await supabase
+              .from("launch_waitlist")
+              .insert({
+                email: value
+              });
+
+          */
+
+
+          await new Promise(
+            resolve =>
+              setTimeout(
+                resolve,
+                700
+              )
+          );
+
+
+          button.disabled = false;
+
+          button.textContent =
+            "Notify Me";
+
+
+          form.reset();
+
+
+          success.classList.add(
+            "show"
+          );
+
+        }
+      );
+
+    })();
+
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    (() => {
+
+      const elements =
+        document.querySelectorAll(
+          ".reveal"
+        );
+
+
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+
+        elements.forEach(
+          element =>
+            element.classList.add(
+              "visible"
+            )
+        );
+
+        return;
+
+      }
+
+
+      if (
+        !("IntersectionObserver" in window)
+      ) {
+
+        elements.forEach(
+          element =>
+            element.classList.add(
+              "visible"
+            )
+        );
+
+        return;
+
+      }
+
+
+      const observer =
+        new IntersectionObserver(
+          entries => {
+
+            entries.forEach(
+              entry => {
+
+                if (
+                  entry.isIntersecting
+                ) {
+
+                  entry.target.classList.add(
+                    "visible"
+                  );
+
+                  observer.unobserve(
+                    entry.target
+                  );
+
+                }
+
+              }
+            );
+
+          },
+          {
+            threshold: 0.12
+          }
+        );
+
+
+      elements.forEach(
+        element =>
+          observer.observe(element)
+      );
+
+
+      /*
+        Safety fallback.
+      */
+
+      setTimeout(
+        () => {
+
+          elements.forEach(
+            element =>
+              element.classList.add(
+                "visible"
+              )
+          );
+
+        },
+        2500
+      );
+
+    })();
+
+
+
+    /* =====================================================
+       CONSTELLATION BACKGROUND
+    ===================================================== */
+
+    (() => {
+
+      const canvas =
+        document.getElementById(
+          "constellation"
+        );
+
+
+      if (!canvas) return;
+
+
+      const ctx =
+        canvas.getContext("2d");
+
+
+      const reduceMotion =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+      let width = 0;
+
+      let height = 0;
+
+      let dpr = 1;
+
+      let nodes = [];
+
+
+      const colors = [
+        "#1557A6",
+        "#F4A62A",
+        "#0B1F3A"
+      ];
+
+
+      function createNodes() {
+
+        nodes = [];
+
+
+        const count =
+          width < 600
+            ? 16
+            : width < 1000
+              ? 25
+              : 34;
+
+
+        for (
+          let i = 0;
+          i < count;
+          i++
+        ) {
+
+          nodes.push({
+
+            x:
+              Math.random() * width,
+
+            y:
+              Math.random() * height,
+
+            vx:
+              (Math.random() - 0.5)
+              * 0.12,
+
+            vy:
+              (Math.random() - 0.5)
+              * 0.12,
+
+            radius:
+              Math.random() * 1.5 + 1,
+
+            color:
+              colors[
+                i % colors.length
+              ]
+
+          });
+
+        }
+
+      }
+
+
+      function resize() {
+
+        const rect =
+          canvas.getBoundingClientRect();
+
+
+        dpr =
+          Math.min(
+            window.devicePixelRatio || 1,
+            2
+          );
+
+
+        width =
+          rect.width;
+
+
+        height =
+          rect.height;
+
+
+        canvas.width =
+          width * dpr;
+
+
+        canvas.height =
+          height * dpr;
+
+
+        ctx.setTransform(
+          dpr,
+          0,
+          0,
+          dpr,
+          0,
+          0
+        );
+
+
+        createNodes();
+
+      }
+
+
+      function draw() {
+
+        ctx.clearRect(
+          0,
+          0,
+          width,
+          height
+        );
+
+
+        const maxDistance =
+          width < 600
+            ? 90
+            : 130;
+
+
+        nodes.forEach(
+          node => {
+
+            if (!reduceMotion) {
+
+              node.x += node.vx;
+
+              node.y += node.vy;
+
+
+              if (
+                node.x < 0 ||
+                node.x > width
+              ) {
+
+                node.vx *= -1;
+
+              }
+
+
+              if (
+                node.y < 0 ||
+                node.y > height
+              ) {
+
+                node.vy *= -1;
+
+              }
+
+            }
+
+          }
+        );
+
+
+        for (
+          let i = 0;
+          i < nodes.length;
+          i++
+        ) {
+
+          for (
+            let j = i + 1;
+            j < nodes.length;
+            j++
+          ) {
+
+            const a =
+              nodes[i];
+
+            const b =
+              nodes[j];
+
+
+            const dx =
+              a.x - b.x;
+
+
+            const dy =
+              a.y - b.y;
+
+
+            const distance =
+              Math.sqrt(
+                dx * dx +
+                dy * dy
+              );
+
+
+            if (
+              distance < maxDistance
+            ) {
+
+              const opacity =
+                0.08 *
+                (
+                  1 -
+                  distance /
+                  maxDistance
+                );
+
+
+              ctx.strokeStyle =
+                `rgba(11,31,58,${opacity})`;
+
+
+              ctx.lineWidth = 1;
+
+
+              ctx.beginPath();
+
+              ctx.moveTo(
+                a.x,
+                a.y
+              );
+
+              ctx.lineTo(
+                b.x,
+                b.y
+              );
+
+              ctx.stroke();
+
+            }
+
+          }
+
+        }
+
+
+        nodes.forEach(
+          node => {
+
+            ctx.beginPath();
+
+
+            ctx.arc(
+              node.x,
+              node.y,
+              node.radius,
+              0,
+              Math.PI * 2
+            );
+
+
+            ctx.fillStyle =
+              node.color;
+
+
+            ctx.globalAlpha =
+              0.55;
+
+
+            ctx.fill();
+
+
+            ctx.globalAlpha = 1;
+
+          }
+        );
+
+
+        if (!reduceMotion) {
+
+          requestAnimationFrame(
+            draw
+          );
+
+        }
+
+      }
+
+
+      window.addEventListener(
+        "resize",
+        resize
+      );
+
+
+      resize();
+
+      draw();
+
+    })();
+
+  </script>
+
+
+</body>
+</html>
